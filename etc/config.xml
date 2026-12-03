@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <mconnect_guest_cart_guard>
+            <general>
+                <trusted_ips/>
+            </general>
+            <route_block>
+                <enabled>0</enabled>
+                <put_order>1</put_order>
+                <payment_information>0</payment_information>
+                <response_code>404</response_code>
+            </route_block>
+            <guest_checkout>
+                <enabled>0</enabled>
+            </guest_checkout>
+            <attempt_limit>
+                <enabled>0</enabled>
+                <cart_limit>5</cart_limit>
+                <ip_limit>10</ip_limit>
+                <window_minutes>30</window_minutes>
+                <lockout_minutes>60</lockout_minutes>
+                <graphql>1</graphql>
+                <message>We could not place your order. Please try again later or contact us.</message>
+            </attempt_limit>
+            <log>
+                <enabled>1</enabled>
+                <retention_days>30</retention_days>
+            </log>
+        </mconnect_guest_cart_guard>
+    </default>
+</config>

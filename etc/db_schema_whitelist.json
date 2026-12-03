@@ -1,0 +1,43 @@
+{
+    "mconnect_guest_cart_guard_log": {
+        "column": {
+            "entity_id": true,
+            "created_at": true,
+            "event_type": true,
+            "channel": true,
+            "ip": true,
+            "cart_key": true,
+            "quote_id": true,
+            "store_id": true,
+            "payment_method": true,
+            "message": true
+        },
+        "index": {
+            "MCONNECT_GUEST_CART_GUARD_LOG_CART_KEY_EVENT_TYPE_CREATED_AT": true,
+            "MCONNECT_GUEST_CART_GUARD_LOG_IP_EVENT_TYPE_CREATED_AT": true,
+            "MCONNECT_GUEST_CART_GUARD_LOG_EVENT_TYPE_CREATED_AT": true,
+            "MCONNECT_GUEST_CART_GUARD_LOG_CREATED_AT": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "mconnect_guest_cart_guard_lock": {
+        "column": {
+            "lock_id": true,
+            "lock_type": true,
+            "lock_value": true,
+            "failures": true,
+            "locked_until": true,
+            "released_at": true,
+            "updated_at": true
+        },
+        "index": {
+            "MCONNECT_GUEST_CART_GUARD_LOCK_LOCKED_UNTIL": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "MCONNECT_GUEST_CART_GUARD_LOCK_LOCK_TYPE_LOCK_VALUE": true
+        }
+    }
+}

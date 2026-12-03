@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Mconnect_GuestCartGuard::log" title="Guest Cart Guard" translate="title" module="Mconnect_GuestCartGuard" sortOrder="90" parent="Magento_Sales::sales_operation" action="mconnect_guestcartguard/log/index" resource="Mconnect_GuestCartGuard::log"/>
+    </menu>
+</config>

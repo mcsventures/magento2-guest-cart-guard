@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="mconnect_guest_cart_guard_log" resource="default" engine="innodb" comment="M-Connect Guest Cart Guard Log">
+        <column xsi:type="int" name="entity_id" unsigned="true" nullable="false" identity="true" comment="Entity ID"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Created At (UTC)"/>
+        <column xsi:type="varchar" name="event_type" nullable="false" length="32" default="" comment="failure, route_blocked, guest_refused, locked"/>
+        <column xsi:type="varchar" name="channel" nullable="false" length="16" default="" comment="rest, soap, graphql"/>
+        <column xsi:type="varchar" name="ip" nullable="false" length="45" default="" comment="Client IP"/>
+        <column xsi:type="varchar" name="cart_key" nullable="false" length="64" default="" comment="Masked Cart ID"/>
+        <column xsi:type="int" name="quote_id" unsigned="true" nullable="true" identity="false" comment="Quote ID"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="true" identity="false" comment="Store ID"/>
+        <column xsi:type="varchar" name="payment_method" nullable="false" length="64" default="" comment="Payment Method Code"/>
+        <column xsi:type="varchar" name="message" nullable="false" length="255" default="" comment="Message"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+        <index referenceId="MCONNECT_GUEST_CART_GUARD_LOG_CART_KEY_EVENT_TYPE_CREATED_AT" indexType="btree">
+            <column name="cart_key"/>
+            <column name="event_type"/>
+            <column name="created_at"/>
+        </index>
+        <index referenceId="MCONNECT_GUEST_CART_GUARD_LOG_IP_EVENT_TYPE_CREATED_AT" indexType="btree">
+            <column name="ip"/>
+            <column name="event_type"/>
+            <column name="created_at"/>
+        </index>
+        <index referenceId="MCONNECT_GUEST_CART_GUARD_LOG_EVENT_TYPE_CREATED_AT" indexType="btree">
+            <column name="event_type"/>
+            <column name="created_at"/>
+        </index>
+        <index referenceId="MCONNECT_GUEST_CART_GUARD_LOG_CREATED_AT" indexType="btree">
+            <column name="created_at"/>
+        </index>
+    </table>
+    <table name="mconnect_guest_cart_guard_lock" resource="default" engine="innodb" comment="M-Connect Guest Cart Guard Lock">
+        <column xsi:type="int" name="lock_id" unsigned="true" nullable="false" identity="true" comment="Lock ID"/>
+        <column xsi:type="varchar" name="lock_type" nullable="false" length="8" default="" comment="cart or ip"/>
+        <column xsi:type="varchar" name="lock_value" nullable="false" length="64" default="" comment="Masked Cart ID or IP"/>
+        <column xsi:type="int" name="failures" unsigned="true" nullable="false" identity="false" default="0" comment="Failures When Locked"/>
+        <column xsi:type="timestamp" name="locked_until" on_update="false" nullable="true" comment="Locked Until (UTC)"/>
+        <column xsi:type="timestamp" name="released_at" on_update="false" nullable="true" comment="Released By Admin At (UTC)"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Updated At (UTC)"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="lock_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="MCONNECT_GUEST_CART_GUARD_LOCK_LOCK_TYPE_LOCK_VALUE">
+            <column name="lock_type"/>
+            <column name="lock_value"/>
+        </constraint>
+        <index referenceId="MCONNECT_GUEST_CART_GUARD_LOCK_LOCKED_UNTIL" indexType="btree">
+            <column name="locked_until"/>
+        </index>
+    </table>
+</schema>

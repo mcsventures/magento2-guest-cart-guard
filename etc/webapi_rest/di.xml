@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Quote\Api\GuestCartManagementInterface">
+        <plugin name="mconnect_guest_cart_guard" type="Mconnect\GuestCartGuard\Plugin\GuestCartManagementPlugin"/>
+    </type>
+    <type name="Magento\Checkout\Api\GuestPaymentInformationManagementInterface">
+        <plugin name="mconnect_guest_cart_guard" type="Mconnect\GuestCartGuard\Plugin\GuestPaymentInformationPlugin"/>
+    </type>
+    <type name="Mconnect\GuestCartGuard\Plugin\GuestCartManagementPlugin">
+        <arguments>
+            <argument name="channel" xsi:type="string">rest</argument>
+        </arguments>
+    </type>
+    <type name="Mconnect\GuestCartGuard\Plugin\GuestPaymentInformationPlugin">
+        <arguments>
+            <argument name="channel" xsi:type="string">rest</argument>
+        </arguments>
+    </type>
+</config>

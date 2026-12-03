@@ -1,0 +1,145 @@
+<?php
+/** @var \Magento\Backend\Block\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \Mconnect\GuestCartGuard\ViewModel\Log $viewModel */
+$viewModel = $block->getData('view_model');
+$filters = $viewModel->getFilters();
+$types = $viewModel->getEventTypes();
+$counts = $viewModel->getLast24hCounts();
+$locks = $viewModel->getActiveLocks();
+$page = $viewModel->getCurrentPage();
+$lastPage = $viewModel->getLastPage();
+$total = $viewModel->getTotal();
+$rows = $viewModel->getRows();
+?>
+<?php if (!$viewModel->isAnyFeatureEnabled()): ?>
+    <div class="message message-notice">
+        <div>
+            <?= $escaper->escapeHtml(__('All Guest Cart Guard features are off, so nothing is blocked or counted.')) ?>
+            <a href="<?= $escaper->escapeUrl($viewModel->getConfigUrl()) ?>"><?= $escaper->escapeHtml(__('Open the settings')) ?></a>
+        </div>
+    </div>
+<?php endif; ?>
+
+<div class="admin__data-grid-header">
+    <p>
+        <strong><?= $escaper->escapeHtml(__('Last 24 hours:')) ?></strong>
+        <?php foreach ($types as $code => $label): ?>
+            <?= $escaper->escapeHtml($label) ?>: <?= (int)($counts[$code] ?? 0) ?> &nbsp;
+        <?php endforeach; ?>
+    </p>
+</div>
+
+<h2 class="page-title"><?= $escaper->escapeHtml(__('Active locks')) ?></h2>
+<div class="admin__data-grid-wrap">
+    <table class="data-grid">
+        <thead>
+        <tr>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Type')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Cart or IP')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Failures')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Locked Until')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Action')) ?></th>
+        </tr>
+        </thead>
+        <tbody>
+        <?php if (!$locks): ?>
+            <tr class="data-grid-tr-no-data">
+                <td class="empty-text" colspan="5"><?= $escaper->escapeHtml(__('No cart or IP is locked right now.')) ?></td>
+            </tr>
+        <?php else: ?>
+            <?php foreach ($locks as $lock): ?>
+                <tr>
+                    <td><?= $escaper->escapeHtml($lock['lock_type'] === 'ip' ? __('IP') : __('Cart')) ?></td>
+                    <td><?= $escaper->escapeHtml((string)$lock['lock_value']) ?></td>
+                    <td><?= (int)$lock['failures'] ?></td>
+                    <td><?= $escaper->escapeHtml($viewModel->formatDate((string)$lock['locked_until'])) ?></td>
+                    <td>
+                        <a href="<?= $escaper->escapeUrl($viewModel->getConfirmUrl((int)$lock['lock_id'])) ?>"><?= $escaper->escapeHtml(__('Release')) ?></a>
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+        <?php endif; ?>
+        </tbody>
+    </table>
+</div>
+
+<h2 class="page-title"><?= $escaper->escapeHtml(__('Event log')) ?></h2>
+<form method="get" action="<?= $escaper->escapeUrl($viewModel->getFilterActionUrl()) ?>" class="admin__data-grid-header">
+    <label>
+        <?= $escaper->escapeHtml(__('Event')) ?>
+        <select name="type" class="admin__control-select">
+            <option value=""><?= $escaper->escapeHtml(__('All')) ?></option>
+            <?php foreach ($types as $code => $label): ?>
+                <option value="<?= $escaper->escapeHtmlAttr($code) ?>"<?= $filters['type'] === $code ? ' selected="selected"' : '' ?>><?= $escaper->escapeHtml($label) ?></option>
+            <?php endforeach; ?>
+        </select>
+    </label>
+    &nbsp;
+    <label>
+        <?= $escaper->escapeHtml(__('IP')) ?>
+        <input type="text" name="ip" class="admin__control-text" value="<?= $escaper->escapeHtmlAttr($filters['ip']) ?>"/>
+    </label>
+    &nbsp;
+    <label>
+        <?= $escaper->escapeHtml(__('Cart ID (masked)')) ?>
+        <input type="text" name="cart" class="admin__control-text" value="<?= $escaper->escapeHtmlAttr($filters['cart']) ?>"/>
+    </label>
+    &nbsp;
+    <button type="submit" class="action-secondary"><span><?= $escaper->escapeHtml(__('Filter')) ?></span></button>
+    &nbsp;
+    <a href="<?= $escaper->escapeUrl($viewModel->getPageUrl(1, ['type' => '', 'ip' => '', 'cart' => ''])) ?>"><?= $escaper->escapeHtml(__('Reset')) ?></a>
+    &nbsp;|&nbsp; <?= $escaper->escapeHtml(__('%1 records', $total)) ?>
+</form>
+<div class="admin__data-grid-wrap">
+    <table class="data-grid">
+        <thead>
+        <tr>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Time')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Event')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Channel')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('IP')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Cart')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Quote ID')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Payment Method')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Message')) ?></th>
+        </tr>
+        </thead>
+        <tbody>
+        <?php if (!$total): ?>
+            <tr class="data-grid-tr-no-data">
+                <td class="empty-text" colspan="8"><?= $escaper->escapeHtml(__('No events recorded.')) ?></td>
+            </tr>
+        <?php else: ?>
+            <?php foreach ($rows as $row): ?>
+                <?php $type = (string)$row->getData('event_type'); ?>
+                <tr>
+                    <td><?= $escaper->escapeHtml($viewModel->formatDate((string)$row->getData('created_at'))) ?></td>
+                    <td>
+                        <span class="<?= $type === 'failure' ? 'grid-severity-minor' : 'grid-severity-critical' ?>"><span><?= $escaper->escapeHtml($viewModel->getEventLabel($type)) ?></span></span>
+                    </td>
+                    <td><?= $escaper->escapeHtml($viewModel->getChannelLabel((string)$row->getData('channel'))) ?></td>
+                    <td><?= $escaper->escapeHtml((string)$row->getData('ip')) ?></td>
+                    <td title="<?= $escaper->escapeHtmlAttr((string)$row->getData('cart_key')) ?>"><?= $escaper->escapeHtml($viewModel->shortKey((string)$row->getData('cart_key'))) ?></td>
+                    <td><?= $escaper->escapeHtml((string)$row->getData('quote_id')) ?></td>
+                    <td><?= $escaper->escapeHtml((string)$row->getData('payment_method')) ?></td>
+                    <td><?= $escaper->escapeHtml((string)$row->getData('message')) ?></td>
+                </tr>
+            <?php endforeach; ?>
+        <?php endif; ?>
+        </tbody>
+    </table>
+</div>
+<?php if ($lastPage > 1): ?>
+    <div class="admin__data-grid-pager-wrap">
+        <?php if ($page > 1): ?>
+            <a href="<?= $escaper->escapeUrl($viewModel->getPageUrl(1)) ?>"><?= $escaper->escapeHtml(__('First')) ?></a>
+            &nbsp;<a href="<?= $escaper->escapeUrl($viewModel->getPageUrl($page - 1)) ?>"><?= $escaper->escapeHtml(__('Previous')) ?></a>
+        <?php endif; ?>
+        &nbsp;<?= $escaper->escapeHtml(__('Page %1 of %2', $page, $lastPage)) ?>&nbsp;
+        <?php if ($page < $lastPage): ?>
+            <a href="<?= $escaper->escapeUrl($viewModel->getPageUrl($page + 1)) ?>"><?= $escaper->escapeHtml(__('Next')) ?></a>
+            &nbsp;<a href="<?= $escaper->escapeUrl($viewModel->getPageUrl($lastPage)) ?>"><?= $escaper->escapeHtml(__('Last')) ?></a>
+        <?php endif; ?>
+    </div>
+<?php endif; ?>

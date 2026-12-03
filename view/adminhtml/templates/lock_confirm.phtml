@@ -1,0 +1,39 @@
+<?php
+/** @var \Magento\Backend\Block\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \Mconnect\GuestCartGuard\ViewModel\Log $viewModel */
+$viewModel = $block->getData('view_model');
+$lock = (array)$block->getData('lock');
+$lockId = (int)($lock['lock_id'] ?? 0);
+?>
+<div class="admin__fieldset-wrapper">
+    <p><?= $escaper->escapeHtml(__('Release this lock? Guest orders from this cart or IP will be processed again, and failed attempts before now will no longer count toward the limit.')) ?></p>
+    <table class="data-grid">
+        <tbody>
+        <tr>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Type')) ?></th>
+            <td><?= $escaper->escapeHtml(($lock['lock_type'] ?? '') === 'ip' ? __('IP') : __('Cart')) ?></td>
+        </tr>
+        <tr>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Cart or IP')) ?></th>
+            <td><?= $escaper->escapeHtml((string)($lock['lock_value'] ?? '')) ?></td>
+        </tr>
+        <tr>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Failures')) ?></th>
+            <td><?= (int)($lock['failures'] ?? 0) ?></td>
+        </tr>
+        <tr>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Locked Until')) ?></th>
+            <td><?= $escaper->escapeHtml($viewModel->formatDate((string)($lock['locked_until'] ?? ''))) ?></td>
+        </tr>
+        </tbody>
+    </table>
+    <form method="post" action="<?= $escaper->escapeUrl($viewModel->getReleaseUrl($lockId)) ?>">
+        <input name="form_key" type="hidden" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>"/>
+        <p>
+            <button type="submit" class="action-primary"><span><?= $escaper->escapeHtml(__('Release this lock')) ?></span></button>
+            &nbsp;
+            <a href="<?= $escaper->escapeUrl($viewModel->getBackUrl()) ?>"><?= $escaper->escapeHtml(__('Cancel')) ?></a>
+        </p>
+    </form>
+</div>
