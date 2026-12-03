@@ -33,16 +33,22 @@ Customer checkouts (`/V1/carts/mine/...` and GraphQL calls with a customer token
 Any error inside the module (for example a missing table) is written to `var/log/guest_cart_guard.log` and the order call goes on as if the module were not there. When an order fails, the original exception is passed back unchanged.
 
 <!-- mcm-screenshots:start -->
+## Video guide
+
+[![Guest Cart Guard for Magento 2 video guide](docs/guide-poster.jpg)](docs/guide.mp4)
+
+Click the image to watch the video guide (MP4).
+
 ## Screenshots
 
-![Guest Cart Guard for Magento 2: Settings](docs/settings.png)
-*Settings*
+![Guest Cart Guard for Magento 2: Every guard starts switched off](docs/settings.png)
+*Every guard starts switched off* Each guard has its own switch. You can block the direct guest order routes, check guest checkout on REST and SOAP, and limit failed attempts. Nothing changes until you turn one on.
 
-![Guest Cart Guard for Magento 2: Log and locks](docs/log-and-locks.png)
-*Log and locks*
+![Guest Cart Guard for Magento 2: Active locks and the event log](docs/log-and-locks.png)
+*Active locks and the event log* Locked carts and IPs sit at the top with a Release link. Below, every failed attempt, lockout and blocked route is listed with the time, channel, IP, cart and error message.
 
-![Guest Cart Guard for Magento 2: Release confirm](docs/release-confirm.png)
-*Release confirm*
+![Guest Cart Guard for Magento 2: Release a lock after checking it](docs/release-confirm.png)
+*Release a lock after checking it* Before a lock is lifted you see the cart or IP, its failure count and when the lock ends. Releasing it also clears the earlier failed attempts.
 
 ![Guest Cart Guard for Magento 2, step by step](docs/flow.gif)
 
