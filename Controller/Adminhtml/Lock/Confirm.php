@@ -30,8 +30,10 @@ class Confirm extends Action implements HttpGetActionInterface
     {
         $lockId = (int)$this->getRequest()->getParam('id');
         $lock = $lockId > 0 ? $this->lockResource->getById($lockId) : null;
-        if ($lock === null) {
-            $this->messageManager->addErrorMessage(__('This lock no longer exists.'));
+        if ($lock === null || (string)$lock['locked_until'] <= gmdate('Y-m-d H:i:s')) {
+            $this->messageManager->addErrorMessage(
+                $lock === null ? __('This lock no longer exists.') : __('This lock is no longer active.')
+            );
             /** @var \Magento\Backend\Model\View\Result\Redirect $redirect */
             $redirect = $this->resultFactory->create(ResultFactory::TYPE_REDIRECT);
             return $redirect->setPath('mconnect_guestcartguard/log/index');

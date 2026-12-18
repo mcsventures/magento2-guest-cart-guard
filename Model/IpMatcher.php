@@ -13,7 +13,10 @@ class IpMatcher
      */
     public function matches(string $ip, array $entries): bool
     {
-        $ipBin = @inet_pton($ip);
+        if (filter_var($ip, FILTER_VALIDATE_IP) === false) {
+            return false;
+        }
+        $ipBin = inet_pton($ip);
         if ($ipBin === false) {
             return false;
         }
@@ -36,7 +39,10 @@ class IpMatcher
             }
             $bits = (int)$parts[1];
         }
-        $netBin = @inet_pton($entry);
+        if (filter_var($entry, FILTER_VALIDATE_IP) === false) {
+            return false;
+        }
+        $netBin = inet_pton($entry);
         if ($netBin === false || strlen($netBin) !== strlen($ipBin)) {
             return false;
         }

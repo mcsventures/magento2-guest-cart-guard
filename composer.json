@@ -3,7 +3,7 @@
     "description": "Stops card testing through Magento 2 guest cart APIs: block the direct guest place-order route, limit failed order attempts per cart and per IP, and log every refusal.",
     "type": "magento2-module",
     "license": "MIT",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "keywords": ["magento", "magento2", "security", "carding", "card-testing", "checkout"],
     "homepage": "https://www.mconnectmedia.com",
     "require": {

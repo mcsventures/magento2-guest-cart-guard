@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 - 2026-12-18
+- Release Lock now acts only on a lock that is still active. Before this fix, the Release page of an expired or already released lock still showed the Release button, and pressing it said "The lock was released." even though nothing was locked. Now the admin sees "This lock is no longer active." and the lock row is left as it is.
+- The IP address check no longer hides PHP warnings with the @ operator. Each address and range is first checked with filter_var, so an invalid entry in Trusted IPs is skipped before inet_pton runs. Matching results are the same as in 1.0.0.
+
 ## 1.0.0 - 2026-12-20
 - First release.
 - Block the direct guest place-order route `PUT /V1/guest-carts/:cartId/order` (and its SOAP twin), with an optional switch for `POST /V1/guest-carts/:cartId/payment-information`. Trusted IPs and CIDR ranges are never blocked. Off by default.

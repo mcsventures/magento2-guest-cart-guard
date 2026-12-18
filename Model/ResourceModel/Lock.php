@@ -80,7 +80,7 @@ class Lock extends AbstractDb
         return (bool)$this->getConnection()->update(
             $this->getMainTable(),
             ['locked_until' => $nowUtc, 'released_at' => $nowUtc, 'updated_at' => $nowUtc],
-            ['lock_id = ?' => $lockId]
+            ['lock_id = ?' => $lockId, 'locked_until > ?' => $nowUtc]
         );
     }
 

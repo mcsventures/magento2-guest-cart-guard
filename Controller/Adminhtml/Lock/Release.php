@@ -40,7 +40,7 @@ class Release extends Action implements HttpPostActionInterface
                     __('The lock was released. Failed attempts before now no longer count.')
                 );
             } else {
-                $this->messageManager->addErrorMessage(__('This lock no longer exists.'));
+                $this->messageManager->addErrorMessage(__('This lock is no longer active.'));
             }
         } catch (\Throwable $e) {
             $this->messageManager->addErrorMessage(__('The lock could not be released: %1', $e->getMessage()));
