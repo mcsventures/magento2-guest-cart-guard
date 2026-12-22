@@ -59,7 +59,7 @@ Click the image to watch the video guide (MP4).
 - It does not stop card testing through the customer routes or through a payment module's own storefront controllers (for example PayPal Express redirects).
 - It cannot tell a declined card from other failures. A missing shipping method, an out of stock item or a wrong CAPTCHA also counts as a failed attempt.
 - It is not a firewall. Attackers who rotate IP addresses get past the per-IP limit; the per-cart limit still stops the one-cart-many-cards pattern. Keep your gateway's card-testing rules and a WAF or CDN rate limit in place.
-- If Magento sees the IP of a proxy or CDN instead of the shopper, every shopper shares one IP. Configure the real client IP header for `Magento\Framework\HTTP\PhpEnvironment\RemoteAddress` first, or set Failed Attempts Per IP to 0 and rely on the per-cart limit.
+- If Magento sees the IP of a proxy or CDN instead of the shopper, every shopper shares one IP. Configure the real client IP header for `Magento\Framework\HTTP\PhpEnvironment\RemoteAddress` first, or set Failed Attempts Per IP to 0 and rely on the per-cart limit. If you configure the header, also pass the exact IP addresses of your proxies as `trustedProxies` to that class (ranges are not supported). With only `alternativeHeaders` set, Magento uses the first address in `X-Forwarded-For`, which any visitor can fake, so the per-IP limit can be bypassed. Block direct access to the web server too, or a visitor can skip the proxy and send the header themselves.
 - It does not cancel orders, block customer accounts or send email.
 - It never reads or stores card data. Only the payment method code is logged.
 - Nothing is sent to any outside server.
