@@ -124,6 +124,18 @@ grep -E 'PUT /rest/[^ ]*V1/guest-carts/[^/ ]+/order' /var/log/nginx/access.log |
 
 If the only callers are scripts you do not know, it is safe to block. If your headless front end or ERP shows up, add its IP to Trusted IPs.
 
+To see if one cart is already being used for many attempts, count the order requests per guest cart. The columns are attempts, IP addresses and cart ID:
+
+```bash
+awk '$6 ~ /POST|PUT/ && $7 ~ /guest-carts\/[^\/]+\/(payment-information|order)([?]|$)/ {
+  split($7, a, "guest-carts/"); split(a[2], b, "/"); cart = b[1]
+  tries[cart]++
+  if (!seen[cart, $1]++) ips[cart]++
+} END { for (c in tries) print tries[c], ips[c], c }' /var/log/nginx/access.log | sort -rn | head
+```
+
+This needs the standard access log format, with the visitor's address first. GraphQL orders are not in it, because they all go to `/graphql`.
+
 2. Confirm the module and its tables:
 
 ```bash
