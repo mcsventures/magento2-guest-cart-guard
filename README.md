@@ -101,8 +101,9 @@ Magento cron must run for the log cleanup.
 
 ## Install with Composer
 
+The module is on [Packagist](https://packagist.org/packages/mconnect/module-guest-cart-guard), so Composer finds it without extra settings.
+
 ```bash
-composer config repositories.magento2-guest-cart-guard vcs https://github.com/mcsventures/magento2-guest-cart-guard
 composer require mconnect/module-guest-cart-guard:^1.0
 bin/magento module:enable Mconnect_GuestCartGuard
 bin/magento setup:upgrade
