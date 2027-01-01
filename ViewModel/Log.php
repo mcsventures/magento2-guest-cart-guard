@@ -85,7 +85,7 @@ class Log implements ArgumentInterface
 
     public function getChannelLabel(string $channel): string
     {
-        $labels = ['rest' => 'REST', 'soap' => 'SOAP', 'graphql' => 'GraphQL'];
+        $labels = ['rest' => 'REST', 'rest_async' => 'REST (async)', 'soap' => 'SOAP', 'graphql' => 'GraphQL'];
         return $labels[$channel] ?? $channel;
     }
 
