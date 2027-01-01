@@ -1,7 +1,7 @@
 # Changelog
 
-## Unreleased
-- Fixed: guest orders sent through Magento's asynchronous API (`/rest/async/bulk/V1/guest-carts/byCartId/order` and the same for `payment-information`) were not checked. They went past the route block and the failed attempt limit, and one call can hold many orders. They are now refused before they reach the queue when the route is blocked or the failed attempt limit is on. Trusted IPs can still use them. Orders that are already in the queue when you update are not stopped.
+## 1.0.2 - 2027-01-02
+- Guest orders sent through Magento's asynchronous API are now checked too. They are refused before they reach the queue when the route is blocked or the failed attempt limit is on. Trusted IPs can still use that API. Orders that are already in the queue when you update are not stopped. We recommend this update to every store that uses the module.
 
 ## 1.0.1 - 2026-12-18
 - Release Lock now acts only on a lock that is still active. Before this fix, the Release page of an expired or already released lock still showed the Release button, and pressing it said "The lock was released." even though nothing was locked. Now the admin sees "This lock is no longer active." and the lock row is left as it is.
